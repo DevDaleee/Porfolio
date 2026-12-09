@@ -24,9 +24,13 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      # Versão fixa: a 3.50.2 gera um build WASM que trava ao iniciar
+      # ("Cannot read properties of undefined (reading 'addEventListener')").
+      # Só suba depois de testar o build novo no navegador.
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          flutter-version: 3.50.1
           cache: true
 
       - run: flutter pub get
