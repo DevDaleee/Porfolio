@@ -158,8 +158,8 @@ class ContactSection extends StatelessWidget {
       label: '// contact',
       title: context.t('Let\'s talk', 'Vamos conversar'),
       lead: context.t(
-        'Open to Flutter + Go (full-stack) or Go back-end roles.',
-        'Aberto a vagas Flutter + Go (full-stack) ou back-end com Go.',
+        'Open to Flutter front-end, Go back-end and full-stack Flutter + Go roles.',
+        'Aberto a vagas de front-end com Flutter, back-end com Go e full-stack Flutter + Go.',
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

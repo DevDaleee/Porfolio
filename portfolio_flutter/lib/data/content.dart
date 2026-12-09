@@ -15,7 +15,10 @@ abstract final class Profile {
   static const location = Tx('Picos, Piauí, Brazil', 'Picos, Piauí, Brasil');
 
   static const role = Tx('Software Engineer · Flutter + Go', 'Engenheiro de Software · Flutter + Go');
-  static const openTo = Tx('Open to Flutter + Go / Go back-end roles', 'Aberto a vagas Flutter + Go / Back-end Go');
+  static const openTo = Tx(
+    'Open to Flutter (front-end), Go (back-end) and Flutter + Go roles',
+    'Aberto a vagas Flutter (front-end), Go (back-end) e Flutter + Go',
+  );
   static const tagline = Tx(
     'I build mobile apps end to end, from the Flutter screen to the Go service behind it. '
         '2+ years shipping to the Play Store and App Store at two companies.',
