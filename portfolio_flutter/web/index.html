@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- ===== SEO básico ===== -->
+  <title>Marcos Lima | Software Engineer · Flutter + Go</title>
+  <meta name="google-site-verification" content="3eoS4XDaPbbM9RSzXBrren6RlGHo42sw76A8e-zdWJw">
+  <meta name="description" content="Marcos Dalessandro C. Lima, software engineer working with Flutter and Go. 2+ years shipping Flutter apps to the Play Store and App Store (IATrain, Brisanet), DDD, CI/CD, Go microservices with NATS JetStream.">
+  <meta name="author" content="Marcos Dalessandro C. Lima">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0B0F14">
+  <!-- SITE_URL: se o ID do projeto Firebase mudar, troque https://devdaleee-portfolio.web.app/ neste arquivo, robots.txt e sitemap.xml -->
+  <link rel="canonical" href="https://devdaleee-portfolio.web.app/">
+
+  <!-- ===== Open Graph (LinkedIn, WhatsApp) ===== -->
+  <meta property="og:type" content="profile">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:site_name" content="Marcos Lima">
+  <meta property="og:title" content="Marcos Lima | Software Engineer · Flutter + Go">
+  <meta property="og:description" content="Flutter apps end to end, from the screen to the Go service behind it. Open to Flutter (front-end), Go (back-end) and Flutter + Go roles.">
+  <meta property="og:url" content="https://devdaleee-portfolio.web.app/">
+  <meta property="og:image" content="https://devdaleee-portfolio.web.app/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Marcos Lima, Software Engineer, Flutter + Go">
+  <meta property="profile:first_name" content="Marcos">
+  <meta property="profile:last_name" content="Lima">
+
+  <!-- ===== Twitter / X ===== -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Marcos Lima | Software Engineer · Flutter + Go">
+  <meta name="twitter:description" content="Flutter apps end to end, from the screen to the Go service behind it. Open to Flutter (front-end), Go (back-end) and Flutter + Go roles.">
+  <meta name="twitter:image" content="https://devdaleee-portfolio.web.app/og-image.jpg">
+
+  <!-- ===== Ícones / PWA ===== -->
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Marcos Lima">
+
+  <!-- Engine do Flutter vem do CDN do Google: conecta antes para carregar mais rápido -->
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+
+  <!-- ===== Dados estruturados (schema.org) ===== -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://devdaleee-portfolio.web.app/#website",
+        "url": "https://devdaleee-portfolio.web.app/",
+        "name": "Marcos Lima – Portfolio",
+        "inLanguage": ["en", "pt-BR"]
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "https://devdaleee-portfolio.web.app/#profilepage",
+        "url": "https://devdaleee-portfolio.web.app/",
+        "isPartOf": { "@id": "https://devdaleee-portfolio.web.app/#website" },
+        "mainEntity": { "@id": "https://devdaleee-portfolio.web.app/#person" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://devdaleee-portfolio.web.app/#person",
+        "name": "Marcos Dalessandro C. Lima",
+        "alternateName": ["Marcos Lima", "Marcos Dalessandro", "DevDaleee"],
+        "jobTitle": "Software Engineer (Flutter + Go)",
+        "description": "Software engineer working with Flutter and Go: mobile apps on the Play Store and App Store, DDD, CI/CD and Go microservices.",
+        "image": "https://devdaleee-portfolio.web.app/assets/assets/images/profile-pic.jpg",
+        "url": "https://devdaleee-portfolio.web.app/",
+        "email": "mailto:mdclima12@gmail.com",
+        "worksFor": { "@type": "Organization", "name": "IATrain" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Picos", "addressRegion": "PI", "addressCountry": "BR" },
+        "alumniOf": [
+          { "@type": "CollegeOrUniversity", "name": "Universidade Federal do Piauí (UFPI)" },
+          { "@type": "HighSchool", "name": "EEEP Joaquim Filomeno Noronha" }
+        ],
+        "knowsAbout": ["Flutter", "Dart", "Go", "MobX", "Clean Architecture", "Domain-Driven Design", "Kotlin", "Swift", "NATS JetStream", "PostgreSQL", "Docker", "GitHub Actions", "Fastlane", "Microservices"],
+        "knowsLanguage": ["pt-BR", "en", "es"],
+        "sameAs": [
+          "https://linkedin.com/in/marcos-dalessandro-c-148250191",
+          "https://github.com/DevDaleee"
+        ]
+      },
+      {
+        "@type": "MobileApplication",
+        "name": "IATrain",
+        "description": "Training app for Android and iOS.",
+        "operatingSystem": "Android, iOS",
+        "applicationCategory": "HealthApplication",
+        "url": "https://play.google.com/store/apps/details?id=com.iatrainltda.iatrain"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Personal Library (my-personal-lib)",
+        "description": "Reading tracker built as Go microservices with PostgreSQL, NATS JetStream, JWT, Nginx gateway and a Flutter web client.",
+        "codeRepository": "https://github.com/DevDaleee/my-personal-lib",
+        "programmingLanguage": ["Go", "Dart"],
+        "author": { "@id": "https://devdaleee-portfolio.web.app/#person" }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    html, body { margin: 0; background: #0B0F14; }
+    /* Conteúdo estático: aparece na hora (antes do Flutter) e é o que
+       buscadores e redes sociais leem. Depois que o Flutter desenha, ele é
+       escondido visualmente, mas continua no DOM. */
+    #seo-content {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: #8B98A5; max-width: 860px; margin: 0 auto; padding: 96px 24px 64px; line-height: 1.7;
+    }
+    #seo-content h1 { font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.15; margin: .25em 0; }
+    #seo-content h1, #seo-content strong { color: #E6EDF3; } #seo-content a { color: #00ADD8; }
+    #seo-content h2 { color: #E6EDF3; margin-top: 2.5em; border-bottom: 1px solid #1F2A37; padding-bottom: .3em; }
+    #seo-content h3 { color: #E6EDF3; margin-bottom: .2em; }
+    #seo-content .eyebrow { font-family: ui-monospace, monospace; color: #3FB950; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; }
+    #seo-loader { position: fixed; left: 0; right: 0; top: 0; height: 3px; background: #00ADD8;
+      transform-origin: left; animation: seo-load 2.5s ease-out infinite; }
+    @keyframes seo-load { from { transform: scaleX(0); } to { transform: scaleX(1); opacity: 0; } }
+    body.flutter-ready #seo-content, body.flutter-ready #seo-loader {
+      position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+    }
+    body.flutter-ready #seo-loader { display: none; }
+  </style>
+</head>
+<body>
+  <div id="seo-loader" aria-hidden="true"></div>
+
+  <main id="seo-content">
+    <header>
+      <p class="eyebrow">Open to Flutter (front-end), Go (back-end) and Flutter + Go roles</p>
+      <h1>Marcos Dalessandro C. Lima</h1>
+      <p><strong>Software Engineer · Flutter + Go</strong>. I build mobile apps end to end, from the Flutter screen to the Go
+        service behind it. 2+ years shipping to the Play Store and App Store at two companies.</p>
+      <p><a href="cv/cv_marcos_lima_en.pdf">Download CV (EN)</a> · <a href="cv/cv_marcos_lima_pt.pdf">Baixar CV (PT)</a> ·
+        <a href="https://github.com/DevDaleee" rel="me">GitHub</a> ·
+        <a href="https://linkedin.com/in/marcos-dalessandro-c-148250191" rel="me">LinkedIn</a></p>
+    </header>
+
+    <section id="metrics">
+      <h2>Highlights</h2>
+      <ul>
+        <li>App startup from 6 s to 2.5 s (-58%) after a DDD rewrite (IATrain)</li>
+        <li>5 internal field-safety libraries used by every Brisanet technician</li>
+        <li>50 automated tests + 1 E2E test (IATrain)</li>
+        <li>~150 active paying users (IATrain)</li>
+        <li>Innovation merit award for rewriting a library that blocked technicians (Brisanet)</li>
+      </ul>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+      <article>
+        <h3>Brisanet Telecomunicações · Software Engineer (Junior) · Mar 2025 – Nov 2026</h3>
+        <p>14-person team building apps and libraries for field technicians. Built an ecosystem of 5 internal field-safety
+          libraries; innovation merit award for rewriting a library that was blocking technicians' work at scale; Flutter apps
+          with Clean Architecture + MobX on the Play Store and App Store; a native Java app; shared the mentoring of 2 interns
+          for 6 months; daily code review.</p>
+      </article>
+      <article>
+        <h3>IATrain · Software Engineer (Junior) · Apr 2024 – present</h3>
+        <p>Training app for Android and iOS with ~150 active paying users. Rewrote the codebase with DDD (startup 6 s → 2.5 s);
+          50 tests + 1 E2E; CI/CD with GitHub Actions + Fastlane; staging back-end in Docker via Tailscale and ngrok; native
+          features in Kotlin and Swift (home-screen widgets, custom notifications); payments and subscriptions; 5+ languages.
+          <a href="https://play.google.com/store/apps/details?id=com.iatrainltda.iatrain">Google Play</a></p>
+      </article>
+      <article>
+        <h3>TBKoch · Undergraduate Research · Mar 2021 – Aug 2023</h3>
+        <p>Computer vision model that classifies tuberculosis bacilli with 83% accuracy (1,500-image dataset); app to access the
+          model and 2 APIs (Node.js and Flask).</p>
+      </article>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <article>
+        <h3>Personal Library (Go microservices + Flutter web)</h3>
+        <p>Reading tracker with two Go services (books and stats), each with its own PostgreSQL, communicating over REST and
+          NATS JetStream events with an idempotent consumer. JWT, Nginx API gateway, chi, pgx, sqlc, goose, Docker Compose,
+          service and handler tests. Flutter web client in progress.
+          <a href="https://github.com/DevDaleee/my-personal-lib">Code</a></p>
+      </article>
+      <article>
+        <h3>Finance</h3>
+        <p>Personal finance with categorized income and expenses and savings goals. Flutter + Nest.js API + PostgreSQL, hosted
+          on Render. <a href="https://github.com/DevDaleee/Finance-Mobile">Code</a></p>
+      </article>
+      <article>
+        <h3>Minecraft Mistery Hunt</h3>
+        <p>Daily guessing game (Flutter, Firebase, Nest.js API), tested at the university with 30 users for 2 weeks.
+          <a href="https://github.com/DevDaleee/MMH">Code</a></p>
+      </article>
+      <article>
+        <h3>TB-Koch App</h3>
+        <p>App to access the tuberculosis classification model (Flutter, Node.js, Flask).
+          <a href="https://github.com/PauloHenrique-UFPI/APP-KOCH">Code</a></p>
+      </article>
+      <article>
+        <h3>Green Grocer</h3>
+        <p>Virtual grocery store in Flutter. <a href="https://github.com/DevDaleee/GreenGrocery">Code</a></p>
+      </article>
+    </section>
+
+    <section id="stack">
+      <h2>Stack</h2>
+      <p><strong>Mobile:</strong> Flutter, Dart, MobX, Provider, GetX, Kotlin, Swift, Java.</p>
+      <p><strong>Back-end:</strong> Go (chi, pgx, sqlc), REST, microservices, NATS JetStream, JWT, Nest.js, Node.js, FastAPI, Flask, Python.</p>
+      <p><strong>Quality &amp; delivery:</strong> unit, widget, integration and E2E tests, GitHub Actions, Fastlane, Play Store, App Store.</p>
+      <p><strong>Data &amp; infra:</strong> PostgreSQL, Firebase, Docker, Docker Compose, Nginx, Tailscale, ngrok, Git/GitHub.</p>
+    </section>
+
+    <section id="about">
+      <h2>About</h2>
+      <p>Based in Picos, Piauí, Brazil. MSc in Computer Science at UFPI (since Feb 2026); BSc in Information Systems, UFPI
+        (Mar 2019 – Aug 2025); technical degree in Computer Networks, EEEP Joaquim Filomeno Noronha (2019).</p>
+      <p>Languages: Portuguese (native), English (advanced, C1), Spanish (basic).</p>
+      <p lang="pt-BR">Engenheiro de Software (Flutter + Go) em Picos, Piauí. Apps Flutter publicados na Play Store e na App Store,
+        DDD, CI/CD e microsserviços em Go. Aberto a vagas Flutter (front-end), Go (back-end) e Flutter + Go.</p>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p><a href="mailto:mdclima12@gmail.com">mdclima12@gmail.com</a> ·
+        <a href="https://linkedin.com/in/marcos-dalessandro-c-148250191" rel="me">LinkedIn</a> ·
+        <a href="https://github.com/DevDaleee" rel="me">GitHub</a></p>
+    </section>
+  </main>
+
+  <script>
+    // Chamado pelo Flutter (lib/web_hooks.dart) após o primeiro frame.
+    window.portfolioReady = function () {
+      document.body.classList.add('flutter-ready');
+      document.getElementById('seo-content').setAttribute('aria-hidden', 'true');
+    };
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

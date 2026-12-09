@@ -1,0 +1,53 @@
+name: Deploy no Firebase Hosting
+
+on:
+  push:
+    branches: [main]
+    paths: ["portfolio_flutter/**", ".github/workflows/firebase-hosting.yml"]
+  pull_request:
+    paths: ["portfolio_flutter/**"]
+  workflow_dispatch:
+
+# O GITHUB_TOKEN é só leitura por padrão; a action do Firebase precisa criar o
+# check "Deploy Preview" e comentar o link de preview no PR.
+permissions:
+  contents: read
+  checks: write
+  pull-requests: write
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: portfolio_flutter
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter build web --release --wasm
+
+      # Push na main: publica no site.
+      - if: github.event_name != 'pull_request'
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: gift-d18ff
+          entryPoint: portfolio_flutter
+          channelId: live
+
+      # Pull request: cria um link de preview temporário e comenta no PR.
+      - if: github.event_name == 'pull_request'
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: gift-d18ff
+          entryPoint: portfolio_flutter
