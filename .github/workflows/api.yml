@@ -1,0 +1,34 @@
+name: API (Go)
+
+# Testa a API a cada mudança. O deploy é feito pelo próprio Render
+# (autoDeploy do render.yaml) quando a main muda em api/.
+on:
+  push:
+    branches: [main]
+    paths: ["api/**", "portfolio_flutter/assets/data/projects.json", ".github/workflows/api.yml"]
+  pull_request:
+    paths: ["api/**", "portfolio_flutter/assets/data/projects.json", ".github/workflows/api.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: api/go.mod
+
+      - name: gofmt
+        run: test -z "$(gofmt -l .)" || (gofmt -l . && exit 1)
+      - run: go vet ./...
+      # Inclui o teste que compara projects.json com a cópia do app Flutter.
+      - run: go test -race ./...
+      - run: docker build -t portfolio-api .

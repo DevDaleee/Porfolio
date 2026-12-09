@@ -1,0 +1,17 @@
+# Blueprint do Render: cria a API do portfólio no plano gratuito.
+# No painel do Render: New > Blueprint > escolher este repositório.
+services:
+  - type: web
+    name: devdaleee-portfolio-api
+    runtime: docker
+    plan: free
+    dockerContext: ./api
+    dockerfilePath: ./api/Dockerfile
+    healthCheckPath: /healthz
+    autoDeploy: true
+    buildFilter:
+      paths:
+        - api/**
+    envVars:
+      - key: ALLOWED_ORIGINS
+        value: https://devdaleee-portfolio.web.app
