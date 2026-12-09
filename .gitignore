@@ -1,4 +1,5 @@
 .DS_Store
 
-# Documentação local: não vai para o GitHub
+# Documentação local: não vai para o GitHub (exceto o README da raiz)
 *.md
+!/README.md
