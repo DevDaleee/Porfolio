@@ -3,7 +3,6 @@
     "site": "devdaleee-portfolio",
     "public": "build/web",
     "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
-    "cleanUrls": true,
     "trailingSlash": true,
     "headers": [
       {
