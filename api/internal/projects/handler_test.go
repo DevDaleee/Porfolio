@@ -67,3 +67,23 @@ func TestHandlerHead(t *testing.T) {
 		t.Fatalf("HEAD: status %d, corpo %d bytes", rec.Code, rec.Body.Len())
 	}
 }
+
+func TestEtagMatches(t *testing.T) {
+	const etag = `"abc"`
+	tests := []struct {
+		header string
+		want   bool
+	}{
+		{`"abc"`, true},
+		{`W/"abc"`, true}, // forma fraca devolvida depois da compressão do proxy
+		{`"x", W/"abc"`, true},
+		{`*`, true},
+		{`"abd"`, false},
+		{``, false},
+	}
+	for _, tt := range tests {
+		if got := etagMatches(tt.header, etag); got != tt.want {
+			t.Errorf("etagMatches(%q) = %v, quer %v", tt.header, got, tt.want)
+		}
+	}
+}
