@@ -11,6 +11,7 @@
 
 ![Flutter](https://img.shields.io/badge/Flutter-3.50-54C5F8?logo=flutter&logoColor=white&labelColor=0B0F14)
 ![Dart](https://img.shields.io/badge/Dart-WebAssembly-02569B?logo=dart&logoColor=white&labelColor=0B0F14)
+![Go](https://img.shields.io/badge/Go-API-00ADD8?logo=go&logoColor=white&labelColor=0B0F14)
 ![Firebase Hosting](https://img.shields.io/badge/Firebase-Hosting-FFCA28?logo=firebase&logoColor=white&labelColor=0B0F14)
 ![GitHub Actions](https://img.shields.io/badge/CI%2FCD-GitHub_Actions-3FB950?logo=githubactions&logoColor=white&labelColor=0B0F14)
 
@@ -66,32 +67,60 @@ O site também traz os estudos de caso do **IATrain** (app de treinos com ~150 u
 
 ```mermaid
 flowchart LR
-    A[push na main] --> B[GitHub Actions]
-    B --> C[flutter analyze]
-    C --> D[flutter build web --wasm]
-    D --> E[Firebase Hosting]
-    F[pull request] --> B
-    B -. preview .-> G[link temporário no PR]
+    V[visitante] --> H[Firebase Hosting<br/>Flutter Web / WASM]
+    H -- "GET /api/projects" --> A[API em Go<br/>Render]
+    H -. "API dormindo?" .-> J[projects.json<br/>embutido no app]
+```
+
+```mermaid
+flowchart LR
+    P[push na main] --> GA[GitHub Actions]
+    GA --> T1[flutter analyze + test]
+    T1 --> B[flutter build web --wasm] --> FH[Firebase Hosting]
+    GA --> T2[go vet + go test + docker build]
+    P --> R[Render: deploy da API]
+    PR[pull request] --> GA
+    GA -. preview .-> L[link temporário no PR]
 ```
 
 - **Hospedagem gratuita**: Firebase Hosting (plano Spark), sem VPS nem domínio pago.
 - **Carregamento**: enquanto o Flutter inicia, o visitante (e o Google) já vê o conteúdo em HTML.
 - **Endereço antigo**: o `index.html` da raiz redireciona `devdaleee.github.io/Porfolio` para o site novo.
 
+### A API em Go
+
+A seção "Outros projetos" vem de uma API pequena em Go (`api/`), só com a biblioteca padrão:
+
+| Rota | O que faz |
+|---|---|
+| `GET /api/projects` | Catálogo de projetos em JSON (EN e PT), com `ETag` e cache de 5 minutos |
+| `GET /healthz` | Health check do Render |
+
+- **Nunca bloqueia o site**: o plano gratuito do Render dorme e leva perto de um minuto para acordar. O app desenha na hora com a cópia embutida (`assets/data/projects.json`) e troca pela resposta da API quando ela chega. O rodapé só diz "built with Flutter + a Go API" quando a lista veio mesmo da API.
+- **Uma fonte só**: a API embute `projects.json` no binário (`go:embed`); um teste em Go falha se a cópia do app divergir.
+- **Pronta para produção, mesmo pequena**: CORS restrito ao site, timeouts no servidor, desligamento gracioso, logs estruturados (`slog`), imagem Docker de 14 MB (distroless, usuário sem privilégios) e testes com `-race`.
+
 ## Estrutura
 
 ```text
 .
+├── api/                        # API em Go (/api/projects)
+│   ├── internal/projects/      # catálogo (projects.json), handler e testes
+│   ├── internal/httpx/         # CORS e logs
+│   ├── main.go
+│   └── Dockerfile
 ├── portfolio_flutter/          # o site
 │   ├── lib/
 │   │   ├── data/content.dart   # todo o conteúdo, em EN e PT
+│   │   ├── data/projects_repo.dart # lista de projetos: cópia local + API
 │   │   ├── sections/           # topo, experiência, projetos, stack, contato
 │   │   ├── widgets/            # celular + terminal, componentes comuns
 │   │   ├── i18n.dart           # troca de idioma
 │   │   └── theme.dart          # cores e tipografia do design system
 │   ├── web/                    # index.html com SEO, sitemap, robots, CVs
 │   └── firebase.json
-├── .github/workflows/          # build e deploy automáticos
+├── .github/workflows/          # build, testes e deploy automáticos
+├── render.yaml                 # blueprint da API no Render
 ├── cv/                         # currículos originais (PT e EN)
 ├── prints/                     # prints originais dos apps
 └── index.html                  # redirecionamento do GitHub Pages
@@ -112,7 +141,17 @@ flutter build web --release --wasm
 firebase deploy --only hosting   # deploy manual; na main o GitHub Actions faz isso sozinho
 ```
 
-Todo o conteúdo fica em `lib/data/content.dart`. Ao mudar um texto importante, atualize também o bloco `#seo-content` de `web/index.html`, que é o que o Google lê.
+API local (em outro terminal):
+
+```bash
+cd api
+go test ./...
+go run .                                   # http://localhost:8080/api/projects
+cd ../portfolio_flutter
+flutter run -d chrome --dart-define=API_URL=http://localhost:8080
+```
+
+Todo o conteúdo fica em `lib/data/content.dart`, menos a lista de "Outros projetos", que fica em `api/internal/projects/projects.json` (copie para `portfolio_flutter/assets/data/` ao editar). Ao mudar um texto importante, atualize também o bloco `#seo-content` de `web/index.html`, que é o que o Google lê.
 
 ## Design
 

@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "projects": [
+    {
+      "id": "finance",
+      "name": "Finance",
+      "summary": {
+        "en": "Personal finance with categorized income and expenses and savings goals. Nest.js API hosted on Render.",
+        "pt": "Finanças com receitas e despesas categorizadas e metas de economia. API Nest.js hospedada no Render."
+      },
+      "stack": ["Flutter", "Nest.js", "PostgreSQL", "Render"],
+      "thumb": "goal ▓▓▓▓░░",
+      "screenshot": "assets/images/prints/finance_home.png",
+      "url": "https://github.com/DevDaleee/Finance-Mobile"
+    },
+    {
+      "id": "mmh",
+      "name": "Minecraft Mistery Hunt",
+      "summary": {
+        "en": "Daily guessing game. Tested at the university with 30 users for 2 weeks.",
+        "pt": "Jogo diário de adivinhação. Testado na universidade com 30 usuários por 2 semanas."
+      },
+      "stack": ["Flutter", "Firebase", "Nest.js"],
+      "thumb": "Daily #128",
+      "url": "https://github.com/DevDaleee/MMH"
+    },
+    {
+      "id": "tb-koch",
+      "name": "TB-Koch App",
+      "summary": {
+        "en": "App to access the tuberculosis classification model (83% accuracy, 1,500-image dataset).",
+        "pt": "App de acesso ao modelo de classificação de tuberculose (83% de acurácia, dataset de 1.500 imagens)."
+      },
+      "stack": ["Flutter", "Node.js", "Flask"],
+      "thumb": "acc = 0.83",
+      "url": "https://github.com/PauloHenrique-UFPI/APP-KOCH"
+    },
+    {
+      "id": "green-grocer",
+      "name": "Green Grocer",
+      "summary": {
+        "en": "Virtual grocery store.",
+        "pt": "Quitanda virtual."
+      },
+      "stack": ["Flutter"],
+      "thumb": "cart (3)",
+      "url": "https://github.com/DevDaleee/GreenGrocery"
+    }
+  ]
+}

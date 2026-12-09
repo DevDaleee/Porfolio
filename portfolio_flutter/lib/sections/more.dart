@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data/content.dart';
+import '../data/projects_repo.dart';
 import '../i18n.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
@@ -206,7 +207,8 @@ class ContactSection extends StatelessWidget {
 }
 
 class TerminalFooter extends StatelessWidget {
-  const TerminalFooter({super.key});
+  const TerminalFooter({super.key, required this.projects});
+  final ProjectsController projects;
 
   @override
   Widget build(BuildContext context) {
@@ -254,7 +256,16 @@ class TerminalFooter extends StatelessWidget {
                 ),
                 style: line.copyWith(color: AppColors.text),
               ),
-              Text('built with Flutter · © $year ${Profile.name}', style: line),
+              // "+ a Go API" só aparece quando a lista de projetos veio mesmo da API.
+              ValueListenableBuilder(
+                valueListenable: projects,
+                builder: (context, state, _) => Text(
+                  state.source == ProjectsSource.api
+                      ? 'built with Flutter + a Go API · © $year ${Profile.name}'
+                      : 'built with Flutter · © $year ${Profile.name}',
+                  style: line,
+                ),
+              ),
             ],
           ),
         ),

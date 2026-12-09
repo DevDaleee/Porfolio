@@ -171,8 +171,12 @@ const jobs = [
   ),
 ];
 
+/// Card da seção "Outros projetos". Os dados vêm de `assets/data/projects.json`
+/// (cópia embutida no app) e, quando ela responde, da API em Go (`/api/projects`).
+/// Veja `projects_repo.dart`.
 class OtherProject {
   const OtherProject({
+    required this.id,
     required this.name,
     required this.summary,
     required this.stack,
@@ -180,6 +184,21 @@ class OtherProject {
     this.url,
     this.screenshot,
   });
+
+  factory OtherProject.fromJson(Map<String, dynamic> json) {
+    final summary = json['summary'] as Map<String, dynamic>;
+    return OtherProject(
+      id: json['id'] as String,
+      name: json['name'] as String,
+      summary: Tx(summary['en'] as String, summary['pt'] as String),
+      stack: [for (final s in json['stack'] as List) s as String],
+      thumb: json['thumb'] as String? ?? '',
+      screenshot: json['screenshot'] as String?,
+      url: json['url'] as String?,
+    );
+  }
+
+  final String id;
   final String name;
   final Tx summary;
   final List<String> stack;
@@ -187,47 +206,6 @@ class OtherProject {
   final String? screenshot; // print real do app (substitui a miniatura)
   final String? url;
 }
-
-const otherProjects = [
-  OtherProject(
-    name: 'Finance',
-    summary: Tx(
-      'Personal finance with categorized income and expenses and savings goals. Nest.js API hosted on Render.',
-      'Finanças com receitas e despesas categorizadas e metas de economia. API Nest.js hospedada no Render.',
-    ),
-    stack: ['Flutter', 'Nest.js', 'PostgreSQL', 'Render'],
-    thumb: 'goal ▓▓▓▓░░',
-    screenshot: 'assets/images/prints/finance_home.png',
-    url: 'https://github.com/DevDaleee/Finance-Mobile',
-  ),
-  OtherProject(
-    name: 'Minecraft Mistery Hunt',
-    summary: Tx(
-      'Daily guessing game. Tested at the university with 30 users for 2 weeks.',
-      'Jogo diário de adivinhação. Testado na universidade com 30 usuários por 2 semanas.',
-    ),
-    stack: ['Flutter', 'Firebase', 'Nest.js'],
-    thumb: 'Daily #128',
-    url: 'https://github.com/DevDaleee/MMH',
-  ),
-  OtherProject(
-    name: 'TB-Koch App',
-    summary: Tx(
-      'App to access the tuberculosis classification model (83% accuracy, 1,500-image dataset).',
-      'App de acesso ao modelo de classificação de tuberculose (83% de acurácia, dataset de 1.500 imagens).',
-    ),
-    stack: ['Flutter', 'Node.js', 'Flask'],
-    thumb: 'acc = 0.83',
-    url: 'https://github.com/PauloHenrique-UFPI/APP-KOCH',
-  ),
-  OtherProject(
-    name: 'Green Grocer',
-    summary: Tx('Virtual grocery store.', 'Quitanda virtual.'),
-    stack: ['Flutter'],
-    thumb: 'cart (3)',
-    url: 'https://github.com/DevDaleee/GreenGrocery',
-  ),
-];
 
 class StackGroup {
   const StackGroup(this.title, this.items);

@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/semantics.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'data/projects_repo.dart';
 import 'i18n.dart';
 import 'sections/more.dart';
 import 'sections/top.dart';
@@ -15,13 +18,17 @@ Future<void> main() async {
   // o que melhora acessibilidade e a leitura do conteúdo pelos buscadores.
   SemanticsBinding.instance.ensureSemantics();
   final lang = await LangController.load();
-  runApp(PortfolioApp(lang: lang));
+  final projects = ProjectsController();
+  await projects.loadBundled();
+  runApp(PortfolioApp(lang: lang, projects: projects));
+  unawaited(projects.refreshFromApi());
   WidgetsBinding.instance.addPostFrameCallback((_) => onFirstFrame());
 }
 
 class PortfolioApp extends StatelessWidget {
-  const PortfolioApp({super.key, required this.lang});
+  const PortfolioApp({super.key, required this.lang, required this.projects});
   final LangController lang;
+  final ProjectsController projects;
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +42,7 @@ class PortfolioApp extends StatelessWidget {
           ),
           debugShowCheckedModeBanner: false,
           theme: buildTheme(),
-          home: const HomePage(),
+          home: HomePage(projects: projects),
         ),
       ),
     );
@@ -43,7 +50,8 @@ class PortfolioApp extends StatelessWidget {
 }
 
 class HomePage extends StatefulWidget {
-  const HomePage({super.key});
+  const HomePage({super.key, required this.projects});
+  final ProjectsController projects;
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -121,11 +129,11 @@ class _HomePageState extends State<HomePage> {
                 const MetricsStrip(),
                 KeyedSubtree(key: _keys['experience'], child: const ExperienceSection()),
                 KeyedSubtree(key: _keys['projects'], child: const CaseStudiesSection()),
-                const OtherProjectsSection(),
+                OtherProjectsSection(projects: widget.projects),
                 KeyedSubtree(key: _keys['stack'], child: const StackSection()),
                 KeyedSubtree(key: _keys['about'], child: const AboutSection()),
                 KeyedSubtree(key: _keys['contact'], child: const ContactSection()),
-                const TerminalFooter(),
+                TerminalFooter(projects: widget.projects),
               ],
             ),
           ),
