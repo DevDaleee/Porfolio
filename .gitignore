@@ -1,0 +1,4 @@
+.DS_Store
+
+# Documentação local: não vai para o GitHub
+*.md
