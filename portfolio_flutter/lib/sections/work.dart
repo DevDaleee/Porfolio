@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data/content.dart';
+import '../data/projects_repo.dart';
 import '../i18n.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
@@ -542,7 +543,8 @@ class _LibrariesVisual extends StatelessWidget {
 // ---------------------------------------------------------------------------
 
 class OtherProjectsSection extends StatelessWidget {
-  const OtherProjectsSection({super.key});
+  const OtherProjectsSection({super.key, required this.projects});
+  final ProjectsController projects;
 
   @override
   Widget build(BuildContext context) {
@@ -554,10 +556,15 @@ class OtherProjectsSection extends StatelessWidget {
           final cols = c.maxWidth >= 1000 ? 4 : (c.maxWidth >= 560 ? 2 : 1);
           const gap = 20.0;
           final w = (c.maxWidth - gap * (cols - 1)) / cols;
-          return Wrap(
-            spacing: gap,
-            runSpacing: gap,
-            children: [for (final p in otherProjects) SizedBox(width: w, child: _ProjectCard(p))],
+          return ValueListenableBuilder(
+            valueListenable: projects,
+            builder: (context, state, _) => Wrap(
+              spacing: gap,
+              runSpacing: gap,
+              children: [
+                for (final p in state.projects) SizedBox(key: ValueKey(p.id), width: w, child: _ProjectCard(p)),
+              ],
+            ),
           );
         },
       ),
